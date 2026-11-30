@@ -156,7 +156,7 @@ void HUDManager::renderMenu(int highScore, float time) const
     DrawRectangleLines(Config::SCREEN_WIDTH / 2 - 220, 190, 440, 240, HUD_LINE);
     drawLegendRow(TEX_ENEMY_STRAIGHT, "Nave recta",      "100 pts  -  desde la oleada 1", 205);
     drawLegendRow(TEX_ENEMY_SINE, "Nave sinusoidal", "150 pts  -  desde la oleada 2", 260);
-    drawLegendRow(TEX_ENEMY_ZIGZAG, "Nave zig-zag",    "200 pts, 2 impactos - oleada 3", 315);
+    drawLegendRow(TEX_ENEMY_ZIGZAG, "Nave zig-zag",    "200 pts  -  desde la oleada 3", 315);
     drawLegendRow(TEX_POTION, "Pocion de vida",  "Cae con vida <= 60%: +20% vida", 375);
 
     drawCentered("Teclado:  A / D o FLECHAS mover  -  ESPACIO disparar  -  P pausa", 450, 18, LIGHTGRAY);

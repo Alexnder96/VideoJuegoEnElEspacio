@@ -49,6 +49,9 @@ public:
     const Texture2D* getTexture(TextureId id) const;
     void playSound(SoundId id) const;
 
+    /// Carpeta "assets/" encontrada al cargar (sirve de base para otras rutas, ej. record.txt).
+    const std::string& getAssetsFolder() const { return assetsPath; }
+
 private:
     AssetManager();                                   // privado: nadie mas puede crearlo
     AssetManager(const AssetManager&) = delete;       // prohibido copiarlo

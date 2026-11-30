@@ -48,6 +48,17 @@ namespace Config
     const int   MAX_ENEMIES      = 50;       // RNF-03: 50 entidades simultaneas
     const float BASE_ENEMY_SPEED = 85.0f;    // velocidad vertical en la oleada 1
 
+    //  Resistencia de las naves. RF-06: al chocar bala-enemigo se destruyen
+    //  AMBOS objetos, por eso toda nave cae con un solo impacto.
+    const int   ENEMY_STRAIGHT_HEALTH   = 1;
+    const int   ENEMY_SINUSOIDAL_HEALTH = 1;
+    const int   ENEMY_ZIGZAG_HEALTH     = 1;
+
+    //  Oleada desde la cual aparece cada tipo de nave (RNF-07: es el unico
+    //  lugar que hay que ampliar, junto con Enemy, al crear un tipo nuevo).
+    const int   SINUSOIDAL_FIRST_WAVE = 2;
+    const int   ZIGZAG_FIRST_WAVE     = 3;
+
     // ---------------- IA de disparo enemigo ----------------
     //  La nave "mira" hacia abajo: si el jugador esta dentro de AI_AIM_RANGE
     //  pixeles en X y ya se recargo, decide disparar.
@@ -82,6 +93,11 @@ namespace Config
     const float POTION_MAX_INTERVAL     = 9.0f;
     const float POTION_FALL_SPEED       = 120.0f;
     const int   MAX_POTIONS             = 3;
+
+    // ---------------- Almacenamiento del record ----------------
+    //  El record se guarda en un archivo de texto (sin base de datos) junto a la carpeta assets.
+    const char* const RECORD_FILE = "../record.txt";   // relativo a la carpeta assets/
+    const int   MAX_RECORD        = 9999999;           // tope de 7 digitos (igual que el HUD)
 
     // ---------------- Efectos ----------------
     const int   MAX_EXPLOSIONS = 40;

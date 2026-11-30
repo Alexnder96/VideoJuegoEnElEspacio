@@ -39,7 +39,7 @@ void Enemy::spawn(float startX, float startY, EnemyType type,
         setSpriteSheet(assets.getTexture(TEX_ENEMY_STRAIGHT), Config::ENEMY_FRAMES, Config::ENEMY_ANIM_FPS, true);
         setStrategy(std::make_unique<StraightMove>());
         pointsValue = 100;
-        health = 1;
+        health = Config::ENEMY_STRAIGHT_HEALTH;
         speedX = 0.0f;
         speedY = waveSpeed;
         break;
@@ -51,7 +51,7 @@ void Enemy::spawn(float startX, float startY, EnemyType type,
                                                      RandomFloat(40.0f, 80.0f),
                                                      RandomFloat(0.0f, 6.28f)));
         pointsValue = 150;
-        health = 1;
+        health = Config::ENEMY_SINUSOIDAL_HEALTH;
         speedX = 0.0f;
         speedY = waveSpeed * 0.9f;
         break;
@@ -60,7 +60,7 @@ void Enemy::spawn(float startX, float startY, EnemyType type,
         setSpriteSheet(assets.getTexture(TEX_ENEMY_ZIGZAG), Config::ENEMY_FRAMES, Config::ENEMY_ANIM_FPS, true);
         setStrategy(std::make_unique<ZigZagMove>(RandomFloat(0.7f, 1.2f), GetRandomValue(0, 1) == 1));
         pointsValue = 200;
-        health = 2;
+        health = Config::ENEMY_ZIGZAG_HEALTH;
         speedX = 170.0f * speedMultiplier;
         speedY = waveSpeed * 0.85f;
         break;
@@ -73,6 +73,21 @@ void Enemy::spawn(float startX, float startY, EnemyType type,
     fireCooldown = RandomFloat(0.5f, Config::ENEMY_FIRE_COOLDOWN);
     hitFlash = 0.0f;
     isActive = true;
+}
+
+// Tipo al azar entre los ya desbloqueados en la oleada indicada.
+// Vive en Enemy (y no en WaveManager) para que agregar un tipo de nave nuevo
+// no obligue a modificar el gestor de oleadas (RNF-07).
+EnemyType Enemy::randomTypeForWave(int waveNumber)
+{
+    int unlockedTypes = 1;                                              // recta
+    if (waveNumber >= Config::SINUSOIDAL_FIRST_WAVE) unlockedTypes = 2; // + sinusoidal
+    if (waveNumber >= Config::ZIGZAG_FIRST_WAVE)     unlockedTypes = 3; // + zig-zag
+
+    const int choice = GetRandomValue(0, unlockedTypes - 1);
+    if (choice == 1) return EnemyType::SINUSOIDAL;
+    if (choice == 2) return EnemyType::ZIGZAG;
+    return EnemyType::STRAIGHT;
 }
 
 // La estrategia anterior se borra sola (unique_ptr).

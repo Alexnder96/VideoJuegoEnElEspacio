@@ -88,6 +88,9 @@
     <ClCompile Include="resources\AssetManager.cpp">
       <Filter>resources</Filter>
     </ClCompile>
+    <ClCompile Include="resources\HighScoreStorage.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\Game.h">
@@ -145,6 +148,9 @@
       <Filter>graphics</Filter>
     </ClInclude>
     <ClInclude Include="resources\AssetManager.h">
+      <Filter>resources</Filter>
+    </ClInclude>
+    <ClInclude Include="resources\HighScoreStorage.h">
       <Filter>resources</Filter>
     </ClInclude>
     <ClInclude Include="common\Config.h">

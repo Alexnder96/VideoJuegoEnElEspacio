@@ -166,6 +166,7 @@
     <ClCompile Include="graphics\Animation.cpp" />
     <ClCompile Include="graphics\Starfield.cpp" />
     <ClCompile Include="resources\AssetManager.cpp" />
+    <ClCompile Include="resources\HighScoreStorage.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\Game.h" />
@@ -187,6 +188,7 @@
     <ClInclude Include="graphics\Animation.h" />
     <ClInclude Include="graphics\Starfield.h" />
     <ClInclude Include="resources\AssetManager.h" />
+    <ClInclude Include="resources\HighScoreStorage.h" />
     <ClInclude Include="common\Config.h" />
     <ClInclude Include="common\ObjectPool.h" />
     <ClInclude Include="common\Random.h" />

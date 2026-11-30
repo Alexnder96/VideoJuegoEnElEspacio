@@ -71,18 +71,6 @@ void WaveManager::update(float deltaTime, ObjectPool<Enemy>& enemies)
     }
 }
 
-EnemyType WaveManager::randomEnemyType() const
-{
-    int unlockedTypes = 1;
-    if (currentWave >= 2) unlockedTypes = 2;
-    if (currentWave >= 3) unlockedTypes = 3;
-
-    const int choice = GetRandomValue(0, unlockedTypes - 1);
-    if (choice == 1) return EnemyType::SINUSOIDAL;
-    if (choice == 2) return EnemyType::ZIGZAG;
-    return EnemyType::STRAIGHT;
-}
-
 void WaveManager::spawnEnemy(ObjectPool<Enemy>& enemies)
 {
     Enemy* enemy = enemies.acquire();
@@ -93,7 +81,8 @@ void WaveManager::spawnEnemy(ObjectPool<Enemy>& enemies)
     const float startX = RandomFloat(margin, static_cast<float>(Config::SCREEN_WIDTH) - 40.0f - margin);
     const float startY = static_cast<float>(Config::HUD_HEIGHT) - 40.0f;   // entra desde arriba
 
-    enemy->spawn(startX, startY, randomEnemyType(),
+    // El tipo lo decide Enemy: este gestor no conoce los tipos de nave (RNF-07).
+    enemy->spawn(startX, startY, Enemy::randomTypeForWave(currentWave),
                  config.enemySpeed, config.speedMultiplier, config.enemiesCanFire);
     enemiesToSpawn--;
 }

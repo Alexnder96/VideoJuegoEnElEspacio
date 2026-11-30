@@ -10,6 +10,7 @@
 #include "ui/HUDManager.h"
 #include "graphics/Starfield.h"
 #include "resources/AssetManager.h"
+#include "resources/HighScoreStorage.h"
 
 // =============================================================================
 //  Modulo NUCLEO: Game
@@ -25,6 +26,7 @@
 //     ui/         HUDManager        -> HUD, menu, pausa y game over
 //     graphics/   Starfield         -> fondo de estrellas
 //     resources/  AssetManager      -> imagenes y sonidos
+//                 HighScoreStorage  -> record en record.txt
 //
 //  Cada fotograma (ciclo de juego):
 //     processEvents()  -> lee teclado y mando
@@ -80,6 +82,7 @@ private:
     HUDManager      hudManager;        // interfaz
     Starfield       starfield;         // fondo
     AssetManager&   assetManager;      // recursos (Singleton)
+    HighScoreStorage highScoreStorage; // archivo record.txt
 
     GameplayInput input;   // controles leidos en processEvents(), usados en update()
 

@@ -8,7 +8,7 @@ enum class EnemyType
 {
     STRAIGHT,     // roja    - movimiento recto        - 100 pts - 1 impacto
     SINUSOIDAL,   // verde   - movimiento en onda      - 150 pts - 1 impacto
-    ZIGZAG        // morada  - movimiento en zig-zag   - 200 pts - 2 impactos
+    ZIGZAG        // morada  - movimiento en zig-zag   - 200 pts - 1 impacto
 };
 
 // =============================================================================
@@ -18,8 +18,8 @@ enum class EnemyType
 //  inteligente que borra solo el objeto anterior al cambiarlo (sin fugas).
 //
 //  RNF-07: para crear un tipo nuevo se agrega un valor a EnemyType, una clase
-//  derivada de MovementStrategy y un 'case' en Enemy::spawn(). El WaveManager
-//  no se modifica.
+//  derivada de MovementStrategy, un 'case' en Enemy::spawn() y su oleada de
+//  aparicion en Enemy::randomTypeForWave(). El WaveManager no se modifica.
 // =============================================================================
 class Enemy : public Entity
 {
@@ -33,6 +33,9 @@ public:
     /// Reactiva una nave del pool y la configura segun su tipo.
     void spawn(float startX, float startY, EnemyType type,
                float waveSpeed, float speedMultiplier, bool fireEnabled);
+
+    /// Tipo de nave al azar entre los desbloqueados en esa oleada.
+    static EnemyType randomTypeForWave(int waveNumber);
 
     /// Cambia el algoritmo de movimiento en tiempo de ejecucion.
     void setStrategy(std::unique_ptr<MovementStrategy> strategy);

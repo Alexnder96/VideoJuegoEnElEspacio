@@ -47,10 +47,6 @@ private:
     /// Toma una nave libre del pool y le asigna un tipo al azar.
     void spawnEnemy(ObjectPool<Enemy>& enemies);
 
-    /// Tipo al azar entre los desbloqueados: oleada 1 = rojo,
-    /// oleada 2 = rojo o verde, oleada 3+ = rojo, verde o morado.
-    EnemyType randomEnemyType() const;
-
     int        currentWave;
     int        enemiesToSpawn;
     float      spawnTimer;

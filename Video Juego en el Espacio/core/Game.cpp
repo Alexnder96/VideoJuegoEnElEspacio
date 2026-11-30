@@ -15,6 +15,7 @@ Game::Game()
       hudManager(),
       starfield(),
       assetManager(AssetManager::getInstance()),
+      highScoreStorage(),
       input{ 0.0f, false },
       currentScore(0),
       currentWave(0),
@@ -34,6 +35,10 @@ Game::Game()
     const Vector2 start = playerStartPosition();
     world.player.setPosition(start.x, start.y);
     starfield.init();
+
+    // El record vive en record.txt: se lee una vez al arrancar (0 si no existe).
+    highScoreStorage = HighScoreStorage(assetManager.getAssetsFolder() + Config::RECORD_FILE);
+    highScore = highScoreStorage.load();
 }
 
 Game::~Game()
@@ -208,7 +213,11 @@ void Game::changeState(GameState newState)
     {
         currentScore = world.player.getScore();
         newRecord = currentScore > highScore;
-        if (newRecord) highScore = currentScore;
+        if (newRecord)
+        {
+            highScore = currentScore;
+            highScoreStorage.save(highScore);   // si falla, el juego sigue con el record en memoria
+        }
     }
     else if (newState == GameState::MENU)
     {

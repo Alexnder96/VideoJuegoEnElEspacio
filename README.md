@@ -35,7 +35,7 @@ Video Juego en el Espacio/
 ├── systems/        Reglas del juego: WaveManager, CombatSystem, PotionSystem, CollisionSystem
 ├── ui/             Interfaz: HUDManager (HUD, menú, pausa, game over)
 ├── graphics/       Gráficos: Animation (sprite sheets) y Starfield (fondo)
-├── resources/      Recursos: AssetManager (imágenes y sonidos)
+├── resources/      Recursos y archivos: AssetManager (imágenes y sonidos) y HighScoreStorage (record.txt)
 ├── common/         Común: Config, ObjectPool y Random
 └── assets/         8 imágenes PNG y 5 sonidos WAV
 ```
@@ -49,7 +49,7 @@ Video Juego en el Espacio/
 | `systems` | Oleadas, disparos e IA, pociones y colisiones | `common`, `resources`, `entities` |
 | `ui` | Dibuja el HUD y las pantallas | `common`, `resources`, `entities`, `systems` |
 | `graphics` | Animación de sprites y fondo de estrellas | `common` |
-| `resources` | Carga las imágenes y los sonidos una sola vez | |
+| `resources` | Carga las imágenes y los sonidos una sola vez y guarda/lee el récord en `record.txt` | `common` |
 | `common` | Parámetros del juego y utilidades compartidas | |
 
 Las dependencias van en una sola dirección (de `core` hacia `common`): ningún módulo de abajo conoce a los de arriba. Por eso se puede cambiar un módulo sin tocar los demás; por ejemplo, para cambiar una tecla solo se edita `input/InputManager.cpp`.
@@ -72,6 +72,7 @@ Cada fotograma, `Game` le pide a cada módulo su parte:
 - **Singleton:** `AssetManager` carga las imágenes y los sonidos una sola vez.
 - **Game Loop** a 60 FPS con delta time y estados: Menú, Juego, Pausa y Game Over.
 - Oleadas con dificultad creciente (`WaveManager`), colisiones con Bounding Boxes y HUD en tiempo real.
+- **Almacenamiento:** el récord se guarda en `record.txt` (un solo número, sin base de datos) con `HighScoreStorage`. Se escribe primero en un archivo temporal y luego se reemplaza, y si el archivo falta o está dañado el récord es 0 y el juego continúa. `record.txt` lo crea el juego; no se sube a GitHub.
 
 ## Cómo ejecutarlo
 1. Instala **Visual Studio** con la carga de trabajo *Desarrollo para el escritorio con C++*.
