@@ -6,6 +6,7 @@
 // =============================================================================
 #include "core/Game.h"
 
+// Llamada para la ejecucion del bucle del juego
 int main()
 {
     Game game;
