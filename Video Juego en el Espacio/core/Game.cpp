@@ -23,7 +23,7 @@ Game::Game()
       newRecord(false),
       isRunning(true)
 {
-    InitWindow(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT, Config::WINDOW_TITLE);
+    InitWindow(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT, Config::WINDOW_TITLE); // Los tamaños se pueden cambiar mediante el archivo Config.h
     InitAudioDevice();
     SetTargetFPS(Config::TARGET_FPS);   // velocidad constante: 60 cuadros por segundo
 
@@ -77,7 +77,7 @@ void Game::processEvents()
 
     switch (currentState)
     {
-    case GameState::MENU:
+    case GameState::MENU: // Estado 1
         if (inputManager.isConfirmPressed())
         {
             restart();
@@ -85,21 +85,21 @@ void Game::processEvents()
         }
         break;
 
-    case GameState::PLAYING:
+    case GameState::PLAYING: // Estado 2
         if (inputManager.isPausePressed())
             changeState(GameState::PAUSED);
         else
             input = inputManager.readGameplay();
         break;
 
-    case GameState::PAUSED:
+    case GameState::PAUSED: // Estado 3
         if (inputManager.isPausePressed())
             changeState(GameState::PLAYING);
         else if (inputManager.isMenuPressed())
             changeState(GameState::MENU);
         break;
 
-    case GameState::GAME_OVER:
+    case GameState::GAME_OVER: // Estado 4
         if (inputManager.isRestartPressed())
         {
             restart();
