@@ -125,7 +125,7 @@ void HUDManager::drawHealthBar(const Player& player, float x, float y, float w, 
 // Renderiza el HUD principal durante la partida.
 // Recibe al jugador, la oleada actual, los enemigos restantes, el record y el estado del mando.
 void HUDManager::renderHUD(const Player& player, int wave, int remainingEnemies, int highScore,
-                           bool gamepadConnected) const
+                           bool gamepadConnected, int comboKills, int comboMultiplier, float comboTimer) const
 {
     // Dibuja el fondo del HUD en la parte superior de la pantalla.
     DrawRectangle(0, 0, Config::SCREEN_WIDTH, Config::HUD_HEIGHT, HUD_BG);
@@ -182,6 +182,20 @@ void HUDManager::renderHUD(const Player& player, int wave, int remainingEnemies,
 
     // Muestra el puntaje record con siete digitos y color dorado.
     DrawText(TextFormat("%07i", highScore), 760, 26, 22, GOLD);
+
+    // Indicador compacto de la racha activa y el tiempo restante para mantenerla.
+    if (comboKills > 0 && comboTimer > 0.0f)
+    {
+        const float ratio = comboTimer / Config::COMBO_WINDOW_SECONDS;
+        const Color comboColor = (comboMultiplier >= 3) ? GOLD : SKYBLUE;
+        const int panelX = Config::SCREEN_WIDTH / 2 - 92;
+        DrawRectangle(panelX, 74, 184, 54, Fade(Color{ 10, 14, 34, 255 }, 0.82f));
+        DrawRectangleLines(panelX, 74, 184, 54, Fade(comboColor, 0.8f));
+        DrawText(TextFormat("COMBO x%i  |  %i bajas", comboMultiplier, comboKills),
+                 panelX + 10, 82, 17, comboColor);
+        DrawRectangle(panelX + 10, 108, 164, 6, Color{ 45, 50, 70, 255 });
+        DrawRectangle(panelX + 10, 108, static_cast<int>(164.0f * ratio), 6, comboColor);
+    }
 
     // Indicador de mando conectado
     // Comprueba si existe un mando conectado al juego.

@@ -19,10 +19,10 @@
 CollisionReport CollisionSystem::resolve(GameWorld& world) const
 {
     // Inicializa el reporte de colisiones con todos sus valores en 0.
-    CollisionReport report{ 0 };
+    CollisionReport report{};
 
     // Comprueba las colisiones entre las balas y las naves.
-    bulletsVsShips(world);
+    bulletsVsShips(world, report);
 
     // Comprueba las colisiones entre los enemigos y el jugador.
     enemiesVsPlayer(world);
@@ -49,7 +49,7 @@ CollisionReport CollisionSystem::resolve(GameWorld& world) const
 // y la puntuación obtenida.
 // ============================================================
 
-void CollisionSystem::bulletsVsShips(GameWorld& world) const
+void CollisionSystem::bulletsVsShips(GameWorld& world, CollisionReport& report) const
 {
     // Obtiene una referencia constante al administrador de recursos.
     // Se utiliza para reproducir los efectos de sonido.
@@ -108,10 +108,12 @@ void CollisionSystem::bulletsVsShips(GameWorld& world) const
                 // destruido y false cuando todavía tiene vida.
                 if (enemy.takeDamage(bullet.getDamage()))
                 {
-                    // Si el enemigo fue destruido, el jugador obtiene
-                    // los puntos correspondientes a ese enemigo.
-                    // RF-03: sistema de puntuación.
-                    player.addScore(enemy.getPointsValue());
+                    // Informa los puntos base para que Game aplique el combo.
+                    if (report.enemiesDestroyed < Config::MAX_ENEMIES)
+                    {
+                        report.destroyedEnemyPoints[report.enemiesDestroyed] = enemy.getPointsValue();
+                        report.enemiesDestroyed++;
+                    }
 
                     // Genera una explosión en el centro de la nave enemiga.
                     world.spawnExplosion(box.x + box.width / 2.0f, box.y + box.height / 2.0f);

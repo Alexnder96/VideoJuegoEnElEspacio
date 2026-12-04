@@ -83,6 +83,11 @@ namespace Config
     const float WAVE_BANNER_TIME     = 2.5f;   // aviso "OLEADA N" entre oleadas
     const int   WAVE_CLEAR_BONUS     = 250;    // bonus = 250 * numero de oleada
 
+    // ---------------- Racha de bajas (combo) ----------------
+    const float COMBO_WINDOW_SECONDS = 3.0f;   // tiempo maximo entre bajas
+    const int   COMBO_KILLS_PER_LEVEL = 3;     // cada 3 bajas sube el multiplicador
+    const int   MAX_COMBO_MULTIPLIER = 5;      // multiplicador maximo de puntos
+
     // ---------------- Pociones de vida (RF-11) ----------------
     //  - Con vida completa (100 %) NO caen pociones.
     //  - Caen cuando la vida es <= POTION_HEALTH_THRESHOLD (60 % = 3 de 5).

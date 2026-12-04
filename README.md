@@ -22,6 +22,9 @@ Controlas una nave que se mueve de lado a lado y dispara hacia arriba contra ole
 
 Con la vida en 60 % o menos caen pociones que recuperan el 20 % de la vida.
 
+## Racha de combos
+Elimina enemigos consecutivamente para aumentar el multiplicador de puntos. Cada tres bajas seguidas sube un nivel, desde x1 hasta un máximo de x5; tienes tres segundos entre bajas para mantener la racha. El HUD muestra el multiplicador, las bajas encadenadas y el tiempo restante. La pausa congela el contador y los bonos por completar oleadas no reciben multiplicador.
+
 ## Estructura modular
 El código está dividido en **módulos**. Cada módulo es una carpeta con una sola responsabilidad; su interfaz está en los `.h` y su implementación en los `.cpp`.
 
@@ -72,6 +75,7 @@ Cada fotograma, `Game` le pide a cada módulo su parte:
 - **Singleton:** `AssetManager` carga las imágenes y los sonidos una sola vez.
 - **Game Loop** a 60 FPS con delta time y estados: Menú, Juego, Pausa y Game Over.
 - Oleadas con dificultad creciente (`WaveManager`), colisiones con Bounding Boxes y HUD en tiempo real.
+- Racha de bajas con multiplicador progresivo, límite x5 y temporizador visible en el HUD.
 - **Almacenamiento:** el récord se guarda en `record.txt` (un solo número, sin base de datos) con `HighScoreStorage`. Se escribe primero en un archivo temporal y luego se reemplaza, y si el archivo falta o está dañado el récord es 0 y el juego continúa. `record.txt` lo crea el juego; no se sube a GitHub.
 
 ## Cómo ejecutarlo
