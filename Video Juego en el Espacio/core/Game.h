@@ -69,6 +69,7 @@ public:
 private:
     void updatePlaying(float deltaTime);
     Vector2 playerStartPosition() const;
+    int comboMultiplier() const;
 
     GameState currentState;
 
@@ -89,6 +90,8 @@ private:
     int   currentScore;
     int   currentWave;
     int   highScore;
+    int   comboKills;
+    float comboTimer;
     bool  newRecord;
     bool  isRunning;
 };

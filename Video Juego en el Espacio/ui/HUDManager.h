@@ -21,7 +21,7 @@ public:
 
     /// Barra superior con los datos de la partida en tiempo real.
     void renderHUD(const Player& player, int wave, int remainingEnemies, int highScore,
-                   bool gamepadConnected) const;
+                   bool gamepadConnected, int comboKills, int comboMultiplier, float comboTimer) const;
 
     /// Aviso central "OLEADA N" con los parametros de dificultad.
     void renderWaveBanner(int wave, float timer, const WaveConfig& config) const;

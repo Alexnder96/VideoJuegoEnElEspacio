@@ -20,6 +20,8 @@ Game::Game()
       currentScore(0),
       currentWave(0),
       highScore(0),
+      comboKills(0),
+      comboTimer(0.0f),
       newRecord(false),
       isRunning(true)
 {
@@ -148,6 +150,17 @@ void Game::updatePlaying(float deltaTime)
 {
     Player& player = world.player;
 
+    // La racha solo avanza durante el juego; en pausa el temporizador se congela.
+    if (comboTimer > 0.0f)
+    {
+        comboTimer -= deltaTime;
+        if (comboTimer <= 0.0f)
+        {
+            comboTimer = 0.0f;
+            comboKills = 0;
+        }
+    }
+
     // 1) Jugador: aceleracion segun los controles (RF-01)
     player.accelerate(input.moveDirection, deltaTime);
     player.update(deltaTime);
@@ -197,11 +210,27 @@ void Game::checkCollisions()
 {
     const CollisionReport report = collisionSystem.resolve(world);
 
+    // Puntua cada baja en orden para que varias bajas en un fotograma
+    // puedan subir de multiplicador de forma determinista.
+    for (int i = 0; i < report.enemiesDestroyed; ++i)
+    {
+        world.player.addScore(report.destroyedEnemyPoints[i] * comboMultiplier());
+        comboKills++;
+        comboTimer = Config::COMBO_WINDOW_SECONDS;
+    }
+
     for (int i = 0; i < report.potionsCollected; i++)
     {
         hudManager.showNotification(
             TextFormat("+%i%% VIDA", static_cast<int>(Config::POTION_HEAL_PERCENT * 100.0f + 0.5f)), LIME);
     }
+}
+
+int Game::comboMultiplier() const
+{
+    const int level = comboKills / Config::COMBO_KILLS_PER_LEVEL;
+    const int multiplier = 1 + level;
+    return (multiplier > Config::MAX_COMBO_MULTIPLIER) ? Config::MAX_COMBO_MULTIPLIER : multiplier;
 }
 
 // -----------------------------------------------------------------------------
@@ -244,6 +273,8 @@ void Game::restart()
     hudManager.clear();
     currentScore = 0;
     currentWave = 0;
+    comboKills = 0;
+    comboTimer = 0.0f;
     newRecord = false;
     spawnWave();
 }
@@ -274,7 +305,7 @@ void Game::render()
     world.render();
 
     hudManager.renderHUD(world.player, currentWave, waveManager.getRemainingEnemies(world.enemies), highScore,
-                         inputManager.isGamepadConnected());
+                         inputManager.isGamepadConnected(), comboKills, comboMultiplier(), comboTimer);
     if (waveManager.isShowingBanner())
         hudManager.renderWaveBanner(currentWave, waveManager.getBannerTimer(), waveManager.getConfig());
     hudManager.renderNotification();

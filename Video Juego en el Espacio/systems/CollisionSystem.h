@@ -1,10 +1,14 @@
 #pragma once
 #include "entities/GameWorld.h"
+#include "common/Config.h"
+#include <array>
 
 // Lo que ocurrio en las colisiones de un fotograma (para avisar en el HUD)
 struct CollisionReport
 {
-    int potionsCollected;   // pociones que tomo el jugador
+    std::array<int, Config::MAX_ENEMIES> destroyedEnemyPoints{}; // puntos base, en orden de baja
+    int enemiesDestroyed = 0;
+    int potionsCollected = 0;   // pociones que tomo el jugador
 };
 
 // =============================================================================
@@ -22,7 +26,7 @@ public:
     CollisionReport resolve(GameWorld& world) const;
 
 private:
-    void bulletsVsShips(GameWorld& world) const;
+    void bulletsVsShips(GameWorld& world, CollisionReport& report) const;
     void enemiesVsPlayer(GameWorld& world) const;
     int  potionsVsPlayer(GameWorld& world) const;
 };
